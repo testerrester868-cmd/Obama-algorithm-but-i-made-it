@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obama Pixelizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>OBAMA <span>PIXELIZER</span></h1>
+    <p class="tagline">Upload any image. Its pixels get rearranged into Obama.</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div id="drop-zone" class="drop-zone" tabindex="0">
+        <input type="file" id="file-input" accept="image/png, image/jpeg, image/jpg, image/gif, image/webp, image/bmp" hidden />
+        <p class="drop-title">Drop an image here</p>
+        <p class="drop-sub">or click to browse &mdash; JPG, PNG, GIF, WEBP, BMP (required)</p>
+        <p id="file-name" class="file-name"></p>
+      </div>
+
+      <div class="slider-row">
+        <label for="cell-size">Pixel size</label>
+        <input type="range" id="cell-size" min="6" max="28" step="2" value="12" />
+        <span id="cell-size-label">12</span>
+      </div>
+
+      <div class="slider-row">
+        <label for="shape-size">Pixel shape</label>
+        <select id="shape-size">
+          <option value="square">Squares</option>
+          <option value="circle" selected>Circles</option>
+        </select>
+      </div>
+
+      <div class="button-row">
+        <button id="generate-btn" disabled>Make Obama</button>
+        <button id="download-btn" disabled>Download PNG</button>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section class="stage">
+      <canvas id="canvas" width="800" height="1040"></canvas>
+    </section>
+  </main>
+
+  <footer>
+    <p>All processing happens locally in your browser. No uploads, no servers.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
